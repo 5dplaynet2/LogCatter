@@ -1,0 +1,361 @@
+/* Import Design System - must be first */
+@import './styles/design-system.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===================
+ * Tailwind 组件扩展
+ * =================== */
+
+@layer components {
+  /* 按钮组件 */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    font-family: var(--font-sans);
+    font-weight: var(--weight-medium);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+    cursor: pointer;
+  }
+  
+  .btn:hover {
+    filter: brightness(1.1);
+  }
+  
+  .btn:active {
+    filter: brightness(0.95);
+    transform: scale(0.98);
+  }
+  
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  
+  .btn-sm {
+    height: 32px;
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--text-sm);
+  }
+  
+  .btn-md {
+    height: 40px;
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--text-base);
+  }
+  
+  .btn-primary {
+    background-color: var(--accent-primary);
+    color: var(--text-primary);
+    border: none;
+  }
+  
+  .btn-secondary {
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-default);
+  }
+  
+  .btn-danger {
+    background-color: var(--status-error);
+    color: var(--text-primary);
+    border: none;
+  }
+  
+  /* 输入框组件 */
+  .input {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    height: 40px;
+    padding: var(--space-3) var(--space-4);
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    transition: border-color var(--transition-fast);
+  }
+  
+  .input:focus {
+    border-color: var(--border-focus);
+    outline: none;
+  }
+  
+  .input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  
+  .input-mono {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+  }
+  
+  /* 面板组件 */
+  .panel {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+  }
+  
+  .panel-header {
+    font-size: var(--text-lg);
+    font-weight: var(--weight-semibold);
+    margin-bottom: var(--space-4);
+    color: var(--text-primary);
+  }
+  
+  /* 日志级别按钮 */
+  .log-level-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-weight: var(--weight-bold);
+    font-size: var(--text-sm);
+    border: 2px solid transparent;
+    background-color: var(--bg-tertiary);
+    color: var(--text-muted);
+    transition: all var(--transition-fast);
+    cursor: pointer;
+  }
+  
+  .log-level-btn:hover {
+    filter: brightness(1.2);
+  }
+  
+  .log-level-btn.selected {
+    border-color: currentColor;
+    color: currentColor;
+  }
+  
+  .log-level-btn.verbose { color: var(--log-verbose); }
+  .log-level-btn.debug { color: var(--log-debug); }
+  .log-level-btn.info { color: var(--log-info); }
+  .log-level-btn.warning { color: var(--log-warning); }
+  .log-level-btn.error { color: var(--log-error); }
+  .log-level-btn.fatal { color: var(--log-fatal); }
+  
+  /* 状态指示器 */
+  .status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  
+  .status-dot.connected {
+    background-color: var(--status-success);
+    animation: pulse 2s infinite;
+  }
+  
+  .status-dot.disconnected {
+    background-color: var(--status-error);
+  }
+  
+  .status-dot.loading {
+    background-color: var(--status-loading);
+    animation: pulse 1s infinite;
+  }
+  
+  /* 标签组件 */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-medium);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-tertiary);
+    color: var(--text-secondary);
+  }
+  
+  .tag-success {
+    background-color: rgba(34, 197, 94, 0.2);
+    color: var(--status-success);
+  }
+  
+  .tag-error {
+    background-color: rgba(239, 68, 68, 0.2);
+    color: var(--status-error);
+  }
+  
+  .tag-warning {
+    background-color: rgba(245, 158, 11, 0.2);
+    color: var(--status-warning);
+  }
+  
+  /* 日志查看器 - 代码块风格 */
+  .log-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: #0D1117; /* 类似 GitHub 代码块背景 */
+  }
+
+  .log-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-2) var(--space-4);
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .level-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-bold);
+  }
+
+  .log-list {
+    flex: 1;
+    overflow: hidden;
+    background-color: #0D1117;
+  }
+
+  .log-virtuoso {
+    height: 100%;
+    font-family: var(--font-mono);
+  }
+
+  /* 单行日志 - 代码块风格 */
+  .log-row {
+    padding: 2px 12px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    white-space: pre-wrap;
+    border-bottom: 1px solid #21262D;
+  }
+
+  .log-row:hover {
+    background-color: #161B22;
+  }
+
+  /* 时间戳 - 灰色 */
+  .log-time {
+    color: #8B949E;
+    font-weight: var(--weight-normal);
+  }
+
+  /* 分隔符 */
+  .log-separator {
+    color: #8B949E;
+  }
+
+  /* PID/TID - 灰色 */
+  .log-pid {
+    color: #8B949E;
+  }
+
+  /* 级别 - 动态颜色 */
+  .log-level {
+    font-weight: var(--weight-bold);
+  }
+
+  /* TAG - 与级别同色 */
+  .log-tag {
+    font-weight: var(--weight-semibold);
+  }
+
+  /* 消息内容 - 白色，可换行 */
+  .log-message {
+    color: #C9D1D9;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+
+  /* 空状态 */
+  .log-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--text-muted);
+  }
+
+  /* 动画 */
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  @keyframes slide-in {
+    from {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .animate-slide-in {
+    animation: slide-in 0.3s ease-out;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.2s ease-out;
+  }
+
+  /* Spinner 加载动画 */
+  .spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--bg-tertiary);
+    border-top-color: var(--accent-primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* Loading 覆盖层 */
+  .loading-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: var(--z-overlay);
+  }
+
+  .loading-spinner-lg {
+    width: 32px;
+    height: 32px;
+    border: 3px solid var(--bg-tertiary);
+    border-top-color: var(--accent-primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+}
+
+/* Z-index 层级 */
+:root {
+  --z-dropdown: 1000;
+  --z-modal: 2000;
+  --z-tooltip: 3000;
+}

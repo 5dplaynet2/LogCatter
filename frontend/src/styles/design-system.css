@@ -1,0 +1,351 @@
+/**
+ * LogCatter Design System
+ * 基于 UI/UX Pro Max 技能生成
+ * Developer Tool / IDE 类型 - Dark Mode OLED + Minimalism
+ */
+
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  /* ===================
+   * 颜色系统 (Colors)
+   * =================== */
+  
+  /* UI 基础颜色 */
+  --bg-primary: #0F172A;
+  --bg-secondary: #1E293B;
+  --bg-tertiary: #334155;
+  --bg-hover: #334155;
+  --bg-active: #475569;
+  
+  /* 文本颜色 */
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --text-disabled: #64748B;
+  
+  /* 边框颜色 */
+  --border-default: #475569;
+  --border-subtle: #334155;
+  --border-focus: #3B82F6;
+  
+  /* 强调色 */
+  --accent-primary: #22C55E;
+  --accent-secondary: #3B82F6;
+  
+  /* ===================
+   * 日志级别颜色
+   * =================== */
+  --log-verbose: #9E9E9E;  /* V - 灰色 */
+  --log-debug: #2196F3;    /* D - 蓝色 */
+  --log-info: #4CAF50;     /* I - 绿色 */
+  --log-warning: #FF9800;  /* W - 橙色 */
+  --log-error: #F44336;    /* E - 红色 */
+  --log-fatal: #E91E63;    /* F - 粉色 */
+  
+  /* ===================
+   * 状态颜色
+   * =================== */
+  --status-success: #22C55E;
+  --status-warning: #F59E0B;
+  --status-error: #EF4444;
+  --status-info: #3B82F6;
+  --status-loading: #6366F1;
+  
+  /* ===================
+   * 字体系统 (Typography)
+   * =================== */
+  --font-mono: 'JetBrains Mono', 'Consolas', 'Monaco', monospace;
+  --font-sans: 'IBM Plex Sans', 'Inter', system-ui, sans-serif;
+  
+  /* 字体大小 */
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 30px;
+  
+  /* 字体粗细 */
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  
+  /* 行高 */
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.75;
+  
+  /* ===================
+   * 间距系统 (Spacing)
+   * =================== */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  
+  /* ===================
+   * 阴影 (Shadows)
+   * =================== */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.5);
+  
+  /* ===================
+   * 边框圆角 (Border Radius)
+   * =================== */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  
+  /* ===================
+   * Z-Index 层级
+   * =================== */
+  --z-dropdown: 10;
+  --z-sticky: 20;
+  --z-overlay: 30;
+  --z-modal: 40;
+  --z-toast: 50;
+  
+  /* ===================
+   * 动画时长
+   * =================== */
+  --transition-fast: 150ms ease-out;
+  --transition-normal: 250ms ease-out;
+  --transition-slow: 400ms ease-out;
+}
+
+/* ===================
+ * 全局样式
+ * =================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  height: 100%;
+}
+
+/* ===================
+ * 日志级别样式
+ * =================== */
+
+.log-level-verbose { color: var(--log-verbose); }
+.log-level-debug { color: var(--log-debug); }
+.log-level-info { color: var(--log-info); }
+.log-level-warning { color: var(--log-warning); }
+.log-level-error { color: var(--log-error); }
+.log-level-fatal { 
+  color: var(--log-fatal); 
+  font-weight: var(--weight-bold);
+}
+
+/* ===================
+ * 日志显示组件
+ * =================== */
+
+.log-viewer {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  letter-spacing: 0.02em;
+}
+
+.log-line {
+  padding: var(--space-1) var(--space-2);
+  white-space: pre-wrap;
+  word-break: break-word;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.log-line:hover {
+  background-color: var(--bg-hover);
+}
+
+.log-line.matched {
+  background-color: rgba(59, 130, 246, 0.2);
+}
+
+/* ===================
+ * 滚动条样式
+ * =================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--bg-active);
+}
+
+/* ===================
+ * Focus 状态
+ * =================== */
+
+:focus-visible {
+  outline: 3px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* ===================
+ * 搜索高亮
+ * =================== */
+
+.search-highlight {
+  background-color: rgba(59, 130, 246, 0.3);
+  border-radius: var(--radius-sm);
+  padding: 0 2px;
+}
+
+/* ===================
+ * 状态指示器
+ * =================== */
+
+.status-connected {
+  color: var(--status-success);
+}
+
+.status-disconnected {
+  color: var(--status-error);
+}
+
+.status-loading {
+  color: var(--status-loading);
+}
+
+/* ===================
+ * 响应 prefers-reduced-motion
+ * =================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ===================
+ * 日志级别 Tabs
+ * =================== */
+
+.level-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.level-tab-all {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: var(--weight-semibold);
+  padding: 4px 10px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.level-tab-all.selected {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.level-tab-all:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.level-tabs-divider {
+  width: 1px;
+  height: 16px;
+  background: var(--border-subtle);
+  margin: 0 6px;
+}
+
+.level-tab {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: var(--weight-semibold);
+  padding: 4px 8px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.level-tab:hover:not(.selected) {
+  background: var(--bg-hover);
+}
+
+.level-tab-label {
+  line-height: 1;
+}
+
+.level-tab-count {
+  font-size: 10px;
+  font-weight: var(--weight-normal);
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+.level-tab.selected .level-tab-count {
+  opacity: 1;
+}
